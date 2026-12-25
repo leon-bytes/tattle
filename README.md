@@ -63,11 +63,10 @@ More:
 
 - The backend, its settings and the optional database: [backend/README.md](backend/README.md)
 - The DNS sensor on its own: [sensor/README.md](sensor/README.md)
-- The real thing, hotspot and all (Linux with NetworkManager): [box/README.md](box/README.md), and the short start order in [docs/RUNBOOK.md](docs/RUNBOOK.md)
+- The real thing, hotspot and all (Linux with NetworkManager): [box/README.md](box/README.md)
 - The show screen and its keys: [frontend/README.md](frontend/README.md)
-- The language model (optional; settings in [.env.example](.env.example)): [docs/AI-QUICKSTART.md](docs/AI-QUICKSTART.md)
+- The language model (optional): settings in [.env.example](.env.example), how the backend uses it in [backend/README.md](backend/README.md), its contract in [docs/TEAM.md](docs/TEAM.md)
 - What went wrong on the way, and the AI tools we used: [docs/CHALLENGES.md](docs/CHALLENGES.md)
-- Demo script and talking points: [docs/PITCH.md](docs/PITCH.md)
 
 ## Privacy
 

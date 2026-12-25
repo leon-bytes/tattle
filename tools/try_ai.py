@@ -54,7 +54,7 @@ def load(file: str | None):
         spec.loader.exec_module(module)
         return module
     if not (ROOT / "backend" / "app" / "ai.py").exists():
-        sys.exit("backend/app/ai.py does not exist yet. Write it (docs/AI-QUICKSTART.md), or pass --file <your draft>.")
+        sys.exit("backend/app/ai.py does not exist yet. Write it (docs/TEAM.md, "AI module"), or pass --file <your draft>.")
     return importlib.import_module("app.ai")
 
 

@@ -51,7 +51,7 @@ test iPhone --Wi-Fi--> THE BOX (Linux laptop)
 - **FRONT**: merged into BOX on Saturday afternoon. The frontend is the show screen in `frontend/`: the live bubble graph, counters, block by click, session controls, the How-it-works view. It is a plain page with no build step, not the React app first planned.
 - **AI**: the model server on the AMD server, `backend/app/ai.py`, `tools/build_kb.py` and `data/kb*.json`, visual identity (palette, type), pitch diagram.
 
-Each owner edits only their own folders. Shared files: this doc, `docs/PITCH.md`, `docs/CHALLENGES.md`, `.gitignore`, `README.md`.
+Each owner edits only their own folders. Shared files: this doc, `docs/CHALLENGES.md`, `.gitignore`, `README.md`.
 
 ## Interfaces (the contract)
 
@@ -223,7 +223,7 @@ async def explain_company(company: str, category: str, domains: list[str]) -> st
 - Every call times out within 8 s and returns `None` on any failure. The backend then falls back to a template sentence.
 - Results are cached: Postgres `ai_cache`, plus `data/ai_cache_seed.json` for the demo apps.
 - **Added by BOX:** `stats` also carries `"blocked"` (lookups blocked from the UI) and `"hidden_attempts"` (guard-list lookups; these are left out of `by_category` and `top_companies`).
-- **Added by BOX:** the backend calls all three. `label_check` is optional: if it exists, its sentence becomes the verdict of the label endpoint below. How the calls are made is in `docs/AI-QUICKSTART.md`.
+- **Added by BOX:** the backend calls all three. `label_check` is optional: if it exists, its sentence becomes the verdict of the label endpoint below. How the calls are made is in `backend/README.md` ("AI is optional").
 - **Added by BOX: `explain_company` (optional).** The show screen's detail panel asks `GET /api/explain` (above) when someone clicks a company. If the function exists, the backend calls it in the background and shows its text in place of the tracker list's sentence.
   - It gets the company's name, the category it was mostly contacted for, and up to 20 of its server names from this session, most looked up first: `("AppLovin", "advertising", ["ms.applovin.com", "rt.applovin.com"])`.
   - It returns a short plain paragraph (it was "two or three sentences" until Sunday morning; now the model judges the length, usually three to five sentences): who this company is, what kinds of servers the app contacted, and what the app most likely uses them for, judging by those server names. Plain text, no markup. Say "contacted"; never claim that data was sent: we see names, not content.
@@ -241,12 +241,12 @@ async def explain_company(company: str, category: str, domains: list[str]) -> st
 
 **Added by BOX on Sunday morning: `ai.py` is in the repo, and what it adds to this contract** (the four functions and their rules are unchanged)
 
-- `backend/app/ai.py` is the AI owner's module, adjusted by BOX after trying it against the live model. What was changed, and why, is in `docs/AI-QUICKSTART.md`, section 6.
+- `backend/app/ai.py` is the AI owner's module, adjusted by BOX after trying it against the live model.
 - **The model server answers one request at a time**, at about 40 tokens a second. A call that waits behind another one still has only its 8 s. So answers are kept short: `classify_domains` asks the model for one line per name (`number|company|category|confidence`) instead of a JSON object, which takes about 4 s for ten names instead of 7.
 - **The module decides, the model words.** Shares in the summary are worked out in code, and a sentence containing a number the model was not given is thrown away. For `label_check` the module applies "the rules" of the label check (below) itself and tells the model which way the verdict goes, so the AI's sentence cannot contradict the `level` on screen.
 - **What is sent to the model server:** names no list knows (`classify_domains`); a company's name, category and server names (`explain_company`); the app name and the counts (`summarize`, `label_check`), plus the label's lists. The phone's name in `stats["device"]` is not sent.
 - **Every text is checked before it is returned:** whole sentences only, English only (the model can drift into Chinese), no sentence claiming that data was sent, and the word "contacted" has to be in it. Otherwise the function returns `None` and the backend keeps its own sentence.
-- **Every call asks Ollama to keep the model loaded for 12 hours** (`keep_alive`, Ollama's own field in the request). Loading takes about 5 s, most of the 8 s limit, and by default Ollama unloads a model after 5 idle minutes. The very first call after Ollama starts can still be late: run `tools/try_ai.py` once before the demo (`docs/RUNBOOK.md`).
+- **Every call asks Ollama to keep the model loaded for 12 hours** (`keep_alive`, Ollama's own field in the request). Loading takes about 5 s, most of the 8 s limit, and by default Ollama unloads a model after 5 idle minutes. The very first call after Ollama starts can still be late: run `tools/try_ai.py` once before the demo.
 - **The seed file, as `ai.py` reads it.** Besides `domains` (which the backend reads too), the module looks for three more top-level keys: `explanations` (`{"<company name in lowercase>": "<text>"}`), and `summaries` and `label_checks` (keyed by a hash of the stats, made by `ai._stats_key`). No file with these keys exists, and the tool the module names for writing them (`tools/build_seed.py`) is not in the repo. The module takes the file's path from `AI_CACHE_SEED_PATH`, like the backend.
 
 **The model server** (set up by AI; recorded here by BOX)
@@ -346,12 +346,7 @@ README.md            what it is + how to run (points here)
 .gitignore
 .env.example         copy to .env, fill in, never commit .env
 docs/TEAM.md         this file
-docs/PITCH.md        demo script + talking points
 docs/CHALLENGES.md   running log of problems and AI tools used
-docs/FRONT-QUICKSTART.md  run the backend with replayed traffic; real examples of every message
-docs/AI-QUICKSTART.md     what ai.py must expose and how the backend calls it
-docs/RUNBOOK.md           cold laptop to demo-ready in two minutes, and the switch to replay mode
-docs/SUBMISSION.md        draft of the submission text, with what to check before pasting it
 sensor/              DNS resolver that runs on the box (the laptop itself, not the VM)
 box/                 scripts to bring the hotspot up/down on the box (Linux + NetworkManager)
 backend/app/         FastAPI app (main, kb lookup, state, db, ai), plus two plain pages: /debug (operator console) and /present (fallback view)
@@ -370,7 +365,7 @@ tools/               fake_sensor.py (replays events into the backend), build_kb.
 
 - Exact commands live in each folder's README. Owners keep them current.
 - **Dev (no hotspot needed):** run the backend, then `tools/fake_sensor.py` with a file from `data/replays/`. It feeds the backend exactly as a live phone would.
-- **Demo (on the box):** start the backend in the VM (`bash backend/start.sh`), then on the laptop itself `box/box-up.sh` and the sensor. The short order is in `docs/RUNBOOK.md`, the full checklist in `box/README.md`.
+- **Demo (on the box):** start the backend in the VM (`bash backend/start.sh`), then on the laptop itself `box/box-up.sh` and the sensor. The full checklist is in `box/README.md`.
 - **The screens:** `/` is the show screen for the judges (`frontend/README.md` has its keys); a click on a company opens its detail panel, where blocking happens. `/debug` is the operator console. If the show screen ever fails, the backend serves a plain presenter view at `/present` (companies as coloured blocks, a counter, the summary, the privacy banner) and the controls at `/debug`.
 
 ## Scope
@@ -446,4 +441,3 @@ tools/               fake_sensor.py (replays events into the backend), build_kb.
 
 - Teams go to the judges: 2 min setup, 6 min judging and questions, 2 min teardown.
 - The box must already be running when we walk over: hotspot up, test iPhone joined, demo app installed, page full-screen, laptop not allowed to sleep, chargers packed.
-- The checklist is in `docs/PITCH.md`.

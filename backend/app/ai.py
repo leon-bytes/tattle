@@ -1,4 +1,4 @@
-"""AI module for Tattle (owner: AI). Contract: docs/AI-QUICKSTART.md and docs/TEAM.md.
+"""AI module for Tattle (owner: AI). Contract: docs/TEAM.md, "AI module".
 
 Four async functions, all following the same rules:
   * a hard 8 s wall-clock limit per call, and None on ANY failure (never raises)

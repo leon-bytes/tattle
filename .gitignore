@@ -47,6 +47,13 @@ CLAUDE.md
 # internal notes: a local file only, never published
 docs/PROJECT-GUIDE.md
 
+# team working papers: demo script, start checklist, submission draft, notes between teammates
+docs/PITCH.md
+docs/RUNBOOK.md
+docs/SUBMISSION.md
+docs/AI-QUICKSTART.md
+docs/FRONT-QUICKSTART.md
+
 # secrets in other shapes
 .env.local
 .env.bak
