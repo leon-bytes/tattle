@@ -6,7 +6,7 @@ Everything captured lives in RAM. `POST /api/wipe` or a restart clears it. The o
 
 ## Run (dev, no hotspot)
 
-All commands from the repo root.
+`bash tools/demo.sh` does all of this in one command, on `127.0.0.1` only (`PORT=` picks another port), and Ctrl+C stops it. The steps by hand, all from the repo root:
 
 ```sh
 python3 -m venv backend/.venv                                  # once: a private Python environment
@@ -18,7 +18,7 @@ backend/.venv/bin/uvicorn app.main:app --app-dir backend --port 8000 --no-access
 ```
 
 - `--app-dir backend`: where the `app` package lives, so the command works from the repo root.
-- `--port 8000`: the port the sensor and the Vite proxy expect. Without `--host` it listens on `127.0.0.1` only.
+- `--port 8000`: the port the sensor and `tools/fake_sensor.py` expect. Without `--host` it listens on `127.0.0.1` only.
 - `--no-access-log`: optional. Stops one log line per request (the sensor polls every second).
 - Optional, dev only: add `--reload --reload-dir backend/app` to restart on code changes. A restart also empties the state.
 

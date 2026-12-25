@@ -6,6 +6,10 @@
 
 **Who is your phone talking to?** Hand someone a phone, they open an app, and a screen fills with every company that app quietly contacts: live, in plain English, with one click to block one.
 
+![The show screen: a phone in the middle, one bubble per company it contacted, sized by its lookups. AppLovin is blocked and greyed out. On the right, counters, a summary in plain words and a live feed of lookups.](docs/show-screen.png)
+
+*A simulated session: a made-up game, real public server names, no real phone. AppLovin was blocked during the session, and the app kept trying.*
+
 ## What it is
 
 Tattle is a laptop that acts as a Wi-Fi hotspot. A phone joins it, with nothing installed on the phone. Before an app can connect to a server it has to ask for the server's address (a DNS lookup), and on Tattle's Wi-Fi the laptop is the one it asks. So Tattle sees the name of every server the phone looks up, and never what is sent afterwards.
@@ -16,7 +20,7 @@ Tattle is a laptop that acts as a Wi-Fi hotspot. A phone joins it, with nothing 
 - Optional: an open-weights language model names the servers no list knows, writes a summary and explains a company. Its answers are marked as guesses, and the screen never waits for it.
 - Optional: the app's App Store privacy label next to what the app contacted.
 
-It was built in one weekend at a hackathon, and tested with a real iPhone on the real hotspot.
+It was built in one weekend at Knight Hacks IX (UCF, October 2026), and tested with a real iPhone on the real hotspot.
 
 ## How it works
 
@@ -35,22 +39,19 @@ The interfaces between the parts, with their data shapes, are in [docs/TEAM.md](
 
 ## Run it
 
-Without any hardware, from the repository root (Python 3.11 or newer):
+Without any hardware, on Linux with Python 3.11 or newer, from the repository root:
 
 ```sh
-python3 -m venv backend/.venv
-backend/.venv/bin/pip install -r backend/requirements-dev.txt
-backend/.venv/bin/uvicorn app.main:app --app-dir backend --port 8000 --no-access-log
-python3 tools/fake_sensor.py data/replays/demo-synthetic.jsonl --loop
+bash tools/demo.sh
 ```
 
-- Line 1 makes a private Python environment in `backend/.venv`, so nothing is installed system-wide. Line 2 installs the backend's packages into it (once).
-- Line 3 starts the backend on port 8000. `--app-dir backend` says where the code is; `--no-access-log` keeps it from printing a line per request.
-- Line 4, in a second terminal, plays a simulated phone session into the backend with its original timing. `--loop` starts over at the end. The session is made up: real public server names plus a fictional game.
+- The first run makes a private Python environment in `backend/.venv` and installs the backend's packages into it, so nothing is installed system-wide. That needs internet once.
+- Then it starts the backend on this machine and plays a simulated phone session into it, over and over. The session is made up: real public server names plus a fictional game.
+- `Ctrl+C` stops both. If port 8000 is taken, pick another: `PORT=8001 bash tools/demo.sh`.
 
-Then open <http://127.0.0.1:8000/>. Press `S`, type an app name and press Enter to start a session; click a bubble for its details and the Block button. <http://127.0.0.1:8000/debug> is a plain operator page.
+Then open <http://127.0.0.1:8000/>. Press `S`, type an app name and press Enter to start a session; click a bubble for its details and the Block button. <http://127.0.0.1:8000/debug> is a plain operator page. To start the parts by hand instead, see [backend/README.md](backend/README.md).
 
-Tests:
+Tests, once `tools/demo.sh` has run (it installs the test tools too):
 
 ```sh
 backend/.venv/bin/python -m pytest backend/tests
@@ -86,6 +87,7 @@ More:
 
 ## Credits and licences
 
+- **Team Commit and Pray:** [leon-bytes](https://github.com/leon-bytes), [MariaSerpa479](https://github.com/MariaSerpa479) and [Dubscr](https://github.com/Dubscr), at Knight Hacks IX.
 - **Our code:** MIT License, see [LICENSE](LICENSE).
 - **`data/kb.json` is not covered by the MIT License.** It is derived from the [Disconnect tracking protection list](https://github.com/disconnectme/disconnect-tracking-protection) (built by `tools/build_kb.py`) and is shared under that list's licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): with credit to Disconnect, for non-commercial use only, and with changes shared under the same licence.
 - Typeface: Inter, under the SIL Open Font License ([frontend/assets/fonts/LICENSE-Inter.txt](frontend/assets/fonts/LICENSE-Inter.txt)).
