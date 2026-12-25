@@ -8,8 +8,6 @@
 
 ![The show screen: a phone in the middle, one bubble per company it contacted, sized by its lookups. AppLovin is blocked and greyed out. On the right, counters, a summary in plain words and a live feed of lookups.](docs/show-screen.png)
 
-*A simulated session: a made-up game, real public server names, no real phone. AppLovin was blocked during the session, and the app kept trying.*
-
 Tattle is a laptop that acts as a Wi-Fi hotspot. Nothing gets installed on the phone. It was built in one weekend at Knight Hacks IX (UCF, October 2026) by team Commit and Pray, and tested with a real iPhone on the real hotspot.
 
 ## Try it in two minutes
