@@ -74,7 +74,7 @@ More:
 - Our own test phones only, plus people who explicitly opt in. The network has a password and an honest name.
 - What is captured stays in memory and is wiped after each demo. Nothing is written to disk unless we mark one of our own phones for it.
 - Phones show as "Device 1", "Device 2": their own names are not read.
-- A name the lists do not know may be sent to our own model server for a guess. Nothing else about the phone goes there.
+- If the optional AI is on, the language model's server gets the server names the phone looked up, lookup counts per kind of company and for the five companies it contacted most, how long the session ran, and the app name typed for the session. It never gets the phone's name or address. During the hackathon that server was AMD's, not ours.
 
 ## Limits
 
