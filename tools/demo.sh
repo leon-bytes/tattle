@@ -70,8 +70,9 @@ sensor=$!
 
 echo
 echo "Tattle is running. Open $URL/ in a browser."
-echo "  Press S, type an app name (the simulated app is a game, say Puzzle Garden) and press Enter."
-echo "  Click a bubble for its details and the Block button. A plain operator page: $URL/debug"
+echo "  Bubbles appear within a few seconds. Click one for its details and the Block button."
+echo "  To start a session: press S, type an app name (the simulated app is a game, say Puzzle Garden), Enter."
+echo "  A plain operator page: $URL/debug"
 echo "Press Ctrl+C to stop."
 echo
 

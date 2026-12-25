@@ -15,11 +15,10 @@ The judge-facing screen, served by the backend at `/`. Plain HTML, CSS and JavaS
 ## See it
 
 ```
-bash backend/start.sh                                                   # the backend, port 8000
-python3 tools/fake_sensor.py data/replays/demo-synthetic.jsonl --loop   # made-up traffic, second terminal
+bash tools/demo.sh    # the backend on 127.0.0.1:8000, fed by a simulated phone; Ctrl+C stops it
 ```
 
-Open <http://127.0.0.1:8000/>. Press `S`, type an app name, Enter. The backend reads these files at each request, so after an edit a reload is enough.
+Open <http://127.0.0.1:8000/>. Bubbles appear within a few seconds; `S`, an app name and Enter start a session. The backend reads these files at each request, so after an edit a reload is enough.
 
 ## What is on it
 
